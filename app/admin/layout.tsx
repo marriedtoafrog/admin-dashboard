@@ -85,6 +85,24 @@ export default async function AdminLayout({
           }}>
             💬 Captions
           </a>
+          <a href="/admin/flavors" style={{
+            padding: '15px 0',
+            textDecoration: 'none',
+            color: '#333',
+            fontWeight: '500',
+            borderBottom: '2px solid transparent'
+          }}>
+          🎨 Flavors
+          </a>
+          <a href="/admin/steps" style={{
+            padding: '15px 0',
+            textDecoration: 'none',
+            color: '#333',
+            fontWeight: '500',
+            borderBottom: '2px solid transparent'
+          }}>
+          📋 Steps
+          </a>
         </nav>
       </div>
 
