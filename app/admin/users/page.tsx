@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 
 export default async function UsersPage() {
   const supabase = await createClient()
-  
+
   const { data: users } = await supabase
     .from('profiles')
     .select('*')
@@ -11,46 +11,49 @@ export default async function UsersPage() {
 
   return (
     <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-      <div style={{ marginBottom: '30px' }}>
-        <h1 style={{ fontSize: '32px', color: '#333' }}>User Management</h1>
-        <p style={{ color: '#666', marginTop: '10px' }}>
-          Total users: {users?.length || 0}
-        </p>
-      </div>
+      <h1 style={{
+        fontFamily: "'Playfair Display', serif",
+        fontWeight: 700,
+        fontSize: '2.2rem',
+        color: '#1a1a1a',
+        textAlign: 'center',
+        marginBottom: '30px',
+      }}>
+        user management
+      </h1>
 
       <div style={{
-        background: 'white',
+        background: '#ffffff',
         borderRadius: '12px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
       }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ background: '#f9f9f9', borderBottom: '2px solid #e5e5e5' }}>
-              <th style={{ padding: '15px', textAlign: 'left', fontWeight: '600' }}>Email</th>
-              <th style={{ padding: '15px', textAlign: 'left', fontWeight: '600' }}>Username</th>
-              <th style={{ padding: '15px', textAlign: 'left', fontWeight: '600' }}>Superadmin</th>
-              <th style={{ padding: '15px', textAlign: 'left', fontWeight: '600' }}>Created</th>
+            <tr style={{ background: '#c4a9b3' }}>
+              <th style={{ padding: '16px 20px', textAlign: 'left', fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1rem', color: '#1a1a1a' }}>email</th>
+              <th style={{ padding: '16px 20px', textAlign: 'left', fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1rem', color: '#1a1a1a' }}>superadmin</th>
+              <th style={{ padding: '16px 20px', textAlign: 'left', fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1rem', color: '#1a1a1a' }}>created</th>
             </tr>
           </thead>
           <tbody>
             {users?.map((user: any) => (
-              <tr key={user.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
-                <td style={{ padding: '15px' }}>{user.email || 'N/A'}</td>
-                <td style={{ padding: '15px' }}>{user.username || 'N/A'}</td>
-                <td style={{ padding: '15px' }}>
+              <tr key={user.id} style={{ borderBottom: '1px solid #f0e8ec' }}>
+                <td style={{ padding: '14px 20px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.9rem' }}>{user.email || 'N/A'}</td>
+                <td style={{ padding: '14px 20px' }}>
                   <span style={{
-                    padding: '4px 12px',
-                    borderRadius: '12px',
-                    fontSize: '12px',
-                    fontWeight: '600',
-                    background: user.is_superadmin ? '#d4edda' : '#f8d7da',
-                    color: user.is_superadmin ? '#155724' : '#721c24'
+                    fontFamily: "'DM Sans', sans-serif",
+                    padding: '3px 12px',
+                    borderRadius: '10px',
+                    fontSize: '0.8rem',
+                    fontWeight: 600,
+                    background: user.is_superadmin ? 'rgba(120, 160, 120, 0.2)' : 'rgba(180, 100, 100, 0.15)',
+                    color: user.is_superadmin ? '#3d6b3d' : '#8b3a3a',
                   }}>
                     {user.is_superadmin ? 'Yes' : 'No'}
                   </span>
                 </td>
-                <td style={{ padding: '15px', fontSize: '14px', color: '#666' }}>
+                <td style={{ padding: '14px 20px', fontFamily: "'DM Sans', sans-serif", fontSize: '0.85rem', color: '#6b5b63' }}>
                   {new Date(user.created_datetime_utc).toLocaleDateString()}
                 </td>
               </tr>

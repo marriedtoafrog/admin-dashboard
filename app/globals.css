@@ -1,26 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0dce6;
+  --foreground: #1a1a1a;
+  --gradient-start: #e8c8d8;
+  --gradient-end: #ddb8cf;
+  --header-bg: #d5d0d0;
+  --card-bg: #ffffff;
+  --table-header: #c4a9b3;
+  --stat-bg: rgba(120, 90, 110, 0.55);
+  --stat-border: rgba(120, 90, 110, 0.3);
+  --accent: #8a6578;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b5b63;
+  --btn-primary-bg: rgba(160, 130, 150, 0.6);
+  --btn-primary-text: #1a1a1a;
+  --danger: #c0392b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

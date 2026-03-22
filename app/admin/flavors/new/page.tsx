@@ -1,10 +1,28 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 
+const labelStyle: React.CSSProperties = {
+  display: 'block',
+  marginBottom: '8px',
+  fontFamily: "'Playfair Display', serif",
+  fontWeight: 600,
+  fontSize: '0.95rem',
+  color: '#1a1a1a',
+}
+
+const inputStyle: React.CSSProperties = {
+  width: '100%',
+  padding: '12px',
+  border: '1px solid #d5c8ce',
+  borderRadius: '8px',
+  fontSize: '0.95rem',
+  fontFamily: "'DM Sans', sans-serif",
+  background: '#faf8f9',
+}
+
 export default function NewFlavorPage() {
   async function createFlavor(formData: FormData) {
     'use server'
-    
     const supabase = await createClient()
     const name = formData.get('name') as string
     const description = formData.get('description') as string
@@ -21,79 +39,60 @@ export default function NewFlavorPage() {
   }
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-      <h1 style={{ fontSize: '32px', marginBottom: '30px', color: '#333' }}>
-        Add New Flavor
+    <div style={{ maxWidth: '700px', margin: '0 auto' }}>
+      <h1 style={{
+        fontFamily: "'Playfair Display', serif",
+        fontWeight: 700,
+        fontSize: '2rem',
+        color: '#1a1a1a',
+        textAlign: 'center',
+        marginBottom: '30px',
+      }}>
+        add new flavor
       </h1>
 
       <div style={{
-        background: 'white',
+        background: '#ffffff',
         borderRadius: '12px',
-        padding: '30px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+        padding: '32px',
+        boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
       }}>
         <form action={createFlavor}>
           <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600' }}>
-              Flavor Name
-            </label>
-            <input
-              type="text"
-              name="name"
-              required
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #ddd',
-                borderRadius: '8px',
-                fontSize: '16px'
-              }}
-            />
+            <label style={labelStyle}>flavor name</label>
+            <input type="text" name="name" required style={inputStyle} />
           </div>
-
-          <div style={{ marginBottom: '30px' }}>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600' }}>
-              Description
-            </label>
-            <textarea
-              name="description"
-              rows={4}
-              style={{
-                width: '100%',
-                padding: '12px',
-                border: '1px solid #ddd',
-                borderRadius: '8px',
-                fontSize: '16px',
-                fontFamily: 'inherit'
-              }}
-            />
+          <div style={{ marginBottom: '28px' }}>
+            <label style={labelStyle}>description</label>
+            <textarea name="description" rows={4} style={{ ...inputStyle, fontFamily: "'DM Sans', sans-serif" }} />
           </div>
-
           <div style={{ display: 'flex', gap: '10px' }}>
             <button type="submit" style={{
-              padding: '12px 24px',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              color: 'white',
+              fontFamily: "'Playfair Display', serif",
+              fontWeight: 600,
+              fontSize: '0.95rem',
+              background: 'rgba(160, 130, 150, 0.6)',
+              color: '#1a1a1a',
               border: 'none',
-              borderRadius: '8px',
-              fontSize: '16px',
-              fontWeight: '600',
-              cursor: 'pointer'
+              padding: '12px 28px',
+              borderRadius: '6px',
+              cursor: 'pointer',
             }}>
-              Create Flavor
+              create flavor
             </button>
             <a href="/admin/flavors" style={{
-              padding: '12px 24px',
-              background: '#f0f0f0',
-              color: '#333',
+              fontFamily: "'DM Sans', sans-serif",
+              fontWeight: 500,
+              fontSize: '0.95rem',
+              background: '#f0e8ec',
+              color: '#4a4a4a',
               textDecoration: 'none',
-              borderRadius: '8px',
-              fontSize: '16px',
-              fontWeight: '600',
+              padding: '12px 28px',
+              borderRadius: '6px',
               display: 'flex',
-              alignItems: 'center'
+              alignItems: 'center',
             }}>
-              Cancel
+              cancel
             </a>
           </div>
         </form>

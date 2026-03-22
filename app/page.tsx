@@ -14,7 +14,6 @@ export default async function Home() {
         redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback`,
       },
     })
-    
     if (data.url) {
       redirect(data.url)
     }
@@ -25,48 +24,54 @@ export default async function Home() {
   }
 
   return (
-    <div style={{ 
+    <div style={{
       minHeight: '100vh',
+      background: 'linear-gradient(180deg, #e8c8d8 0%, #ddb8cf 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+      padding: '20px',
     }}>
       <div style={{
-        background: 'white',
-        borderRadius: '16px',
-        padding: '60px 40px',
+        background: 'rgba(255, 255, 255, 0.7)',
+        borderRadius: '12px',
+        padding: '60px 50px',
         textAlign: 'center',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
-        maxWidth: '400px'
+        maxWidth: '420px',
+        width: '100%',
+        backdropFilter: 'blur(10px)',
       }}>
-        <h1 style={{ 
-          fontSize: '32px',
-          marginBottom: '15px',
-          color: '#333'
+        <h1 style={{
+          fontFamily: "'Playfair Display', serif",
+          fontWeight: 700,
+          fontSize: '2rem',
+          color: '#1a1a1a',
+          marginBottom: '8px',
         }}>
-          🔐 Admin Dashboard
+          admin panel
         </h1>
         <p style={{
-          fontSize: '16px',
-          color: '#666',
-          marginBottom: '30px'
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: '0.9rem',
+          color: '#6b5b63',
+          marginBottom: '32px',
         }}>
-          Sign in to access the admin panel
+          sign in to access the dashboard
         </p>
         <form action={signInWithGoogle}>
           <button type="submit" style={{
-            padding: '15px 40px',
-            background: '#4285f4',
-            color: 'white',
+            fontFamily: "'Playfair Display', serif",
+            fontWeight: 600,
+            fontSize: '1rem',
+            background: 'rgba(160, 130, 150, 0.6)',
+            color: '#1a1a1a',
             border: 'none',
-            borderRadius: '50px',
+            padding: '14px 40px',
             cursor: 'pointer',
-            fontSize: '16px',
-            fontWeight: '600',
-            boxShadow: '0 4px 12px rgba(66, 133, 244, 0.4)'
+            borderRadius: '6px',
+            width: '100%',
           }}>
-            Sign in with Google
+            sign in with Google
           </button>
         </form>
       </div>

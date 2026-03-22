@@ -1,5 +1,34 @@
 import { createClient } from '@/lib/supabase/server'
 
+const headerStyle: React.CSSProperties = {
+  background: '#d5d0d0',
+  padding: '20px 40px',
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+}
+
+const navLinkStyle: React.CSSProperties = {
+  fontFamily: "'Playfair Display', serif",
+  fontWeight: 600,
+  fontSize: '0.95rem',
+  color: '#1a1a1a',
+  textDecoration: 'none',
+  padding: '12px 0',
+}
+
+const signOutBtnStyle: React.CSSProperties = {
+  fontFamily: "'Playfair Display', serif",
+  fontWeight: 600,
+  fontSize: '0.85rem',
+  background: 'rgba(160, 130, 150, 0.5)',
+  color: '#1a1a1a',
+  border: 'none',
+  padding: '8px 20px',
+  borderRadius: '6px',
+  cursor: 'pointer',
+}
+
 export default async function AdminLayout({
   children,
 }: {
@@ -9,101 +38,31 @@ export default async function AdminLayout({
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f5f5f5' }}>
+    <div style={{ minHeight: '100vh', background: 'linear-gradient(180deg, #e8c8d8 0%, #ddb8cf 100%)' }}>
       {/* Header */}
-      <div style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        color: 'white',
-        padding: '20px 40px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
-      }}>
-        <h1 style={{ fontSize: '24px', fontWeight: 'bold' }}>
-          🔐 Admin Dashboard
-        </h1>
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-          <span>{user?.email}</span>
+      <div style={headerStyle}>
+        <nav style={{ display: 'flex', gap: '28px', alignItems: 'center' }}>
+          <a href="/admin" style={navLinkStyle}>admin panel</a>
+          <a href="/admin/users" style={navLinkStyle}>users</a>
+          <a href="/admin/images" style={navLinkStyle}>images</a>
+          <a href="/admin/captions" style={navLinkStyle}>captions</a>
+          <a href="/admin/flavors" style={navLinkStyle}>flavors</a>
+          <a href="/admin/steps" style={navLinkStyle}>steps</a>
+        </nav>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <span style={{
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: '0.85rem',
+            color: '#4a4a4a',
+          }}>
+            {user?.email}
+          </span>
           <form action="/auth/signout" method="post">
-            <button style={{
-              padding: '8px 16px',
-              background: 'rgba(255,255,255,0.2)',
-              color: 'white',
-              border: '1px solid white',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontSize: '14px'
-            }}>
-              Sign Out
+            <button type="submit" style={signOutBtnStyle}>
+              sign out
             </button>
           </form>
         </div>
-      </div>
-
-      {/* Navigation */}
-      <div style={{
-        background: 'white',
-        padding: '0 40px',
-        borderBottom: '1px solid #e5e5e5'
-      }}>
-        <nav style={{ display: 'flex', gap: '30px' }}>
-          <a href="/admin" style={{
-            padding: '15px 0',
-            textDecoration: 'none',
-            color: '#333',
-            fontWeight: '500',
-            borderBottom: '2px solid transparent',
-            transition: 'border-color 0.2s'
-          }}>
-            📊 Dashboard
-          </a>
-          <a href="/admin/users" style={{
-            padding: '15px 0',
-            textDecoration: 'none',
-            color: '#333',
-            fontWeight: '500',
-            borderBottom: '2px solid transparent'
-          }}>
-            👥 Users
-          </a>
-          <a href="/admin/images" style={{
-            padding: '15px 0',
-            textDecoration: 'none',
-            color: '#333',
-            fontWeight: '500',
-            borderBottom: '2px solid transparent'
-          }}>
-            🖼️ Images
-          </a>
-          <a href="/admin/captions" style={{
-            padding: '15px 0',
-            textDecoration: 'none',
-            color: '#333',
-            fontWeight: '500',
-            borderBottom: '2px solid transparent'
-          }}>
-            💬 Captions
-          </a>
-          <a href="/admin/flavors" style={{
-            padding: '15px 0',
-            textDecoration: 'none',
-            color: '#333',
-            fontWeight: '500',
-            borderBottom: '2px solid transparent'
-          }}>
-          🎨 Flavors
-          </a>
-          <a href="/admin/steps" style={{
-            padding: '15px 0',
-            textDecoration: 'none',
-            color: '#333',
-            fontWeight: '500',
-            borderBottom: '2px solid transparent'
-          }}>
-          📋 Steps
-          </a>
-        </nav>
       </div>
 
       {/* Content */}
